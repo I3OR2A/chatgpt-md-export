@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ChatGPT → Markdown</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        margin: 10px;
+        width: 420px;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+      select,
+      button {
+        height: 32px;
+      }
+      textarea {
+        width: 100%;
+        height: 260px;
+        font-family: Menlo, Consolas, monospace;
+        font-size: 12px;
+      }
+      .hint {
+        font-size: 12px;
+        opacity: 0.8;
+        margin-top: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="row">
+      <select id="mode">
+        <option value="all">匯出：全部對話</option>
+        <option value="last_visible_assistant">
+          匯出：最後一個可見 assistant
+        </option>
+      </select>
+
+      <button id="export">匯出</button>
+      <button id="copy">複製</button>
+      <button id="download">下載 .md</button>
+    </div>
+
+    <textarea id="output" placeholder="按『匯出』產生 Markdown"></textarea>
+    <div class="hint">提示：插件更新後，ChatGPT 頁面要重新整理一次。</div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

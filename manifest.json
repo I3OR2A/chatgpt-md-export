@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "ChatGPT to Markdown",
+  "version": "0.1.0",
+  "description": "把目前 ChatGPT 頁面的對話轉成 Markdown，方便貼到 GitHub README.md。",
+  "permissions": ["activeTab", "scripting", "tabs", "downloads"],
+  "host_permissions": ["https://chat.openai.com/*", "https://chatgpt.com/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ChatGPT → Markdown"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://chat.openai.com/*", "https://chatgpt.com/*"],
+      "js": ["lib/turndown.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
